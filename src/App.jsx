@@ -610,7 +610,8 @@ export default function Dashboard(){
 
   const planKind = dbCompany?.plan_kind || "cuponera_fija";
   const coveragePct = dbCompany?.coverage_pct!=null ? Number(dbCompany.coverage_pct) : 1;
-  const accountManager = TT_TEAM.find(t=>t.email===dbCompany?.referente_email) || TT_TEAM.find(t=>t.name==="Flor");
+  const refEmail = (dbCompany?.referente_email||"").trim().toLowerCase();
+  const accountManager = TT_TEAM.find(t=>t.email.toLowerCase()===refEmail) || TT_TEAM.find(t=>t.name==="Flor");
 
   // Placeholder de trimestres cuando no hay datos de encuestas
   const emptyQuarters = (()=>{
