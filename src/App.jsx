@@ -1332,7 +1332,7 @@ export default function Dashboard(){
       // Lecturas que le importan a la empresa
       const laboral=[...visibles].filter(r=>/laboral|burnout|trabajo/i.test(r.reason)).sort((a,b)=>b.count-a.count)[0];
       const animo=[...visibles].filter(r=>/ansiedad|depresi|tristeza|p[aá]nico/i.test(r.reason)).sort((a,b)=>b.count-a.count)[0];
-      const shortName=(r)=>r.reason.split(/\s*[\/(]/)[0].trim();
+      const shortName=(r)=>r.reason.replace(/\s*\(.*?\)/g,"").replace(/\s*y\/o\s*/gi," o ").replace(/\s*\/\s*/g," o ").trim();
       const prevLabel=periods[1]?(()=>{const m=periods[1].match(/([A-Za-z]+)/);return m?({Ene:"enero",Feb:"febrero",Mar:"marzo",Abr:"abril",May:"mayo",Jun:"junio",Jul:"julio",Ago:"agosto",Sep:"septiembre",Oct:"octubre",Nov:"noviembre",Dic:"diciembre"}[m[1].slice(0,3)]||periods[1]):periods[1];})():null;
       const Insight=({big,label,sub,tone})=>{
         const t=tone==="alert"?{bg:P.redBg,bd:P.red+"33",fg:P.red}:tone==="accent"?{bg:P.accentBg,bd:P.accent+"22",fg:P.accent}:{bg:P.lighter,bd:P.primary+"33",fg:P.primary};
